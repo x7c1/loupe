@@ -33,8 +33,10 @@ updates:
       # for older VS Code versions.
       - dependency-name: "@types/vscode"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
-      # @types/node follows the Node.js major that VS Code's extension host
-      # runs, not the latest release.
+      # @types/node follows the Node.js major of the oldest VS Code that
+      # engines.vscode allows: 1.80 runs Node.js 16. Newer types would let the
+      # extension call APIs missing there. Raise it together with
+      # engines.vscode.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
